@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../styles/fornecedor.css" />
+
+    <title>Cadastrar Fornecedor - Qhub</title>
+  </head>
+  <body>
+    <header>
+      <h1 class="logo">Qhub</h1>
+
+      <div class="navbar_menu">
+        <button id="menu-btn">
+          <img src="../icons/list.svg" alt="menu" />
+        </button>
+      </div>
+    </header>
+
+    <nav id="sidebar" class="sidebar">
+      <a href="dashboard.html">
+        <img src="../icons/columns-gap.svg" alt="" />Dashboard
+      </a>
+      <a href="fornecedor.html">
+        <img src="../icons/plus-square.svg" alt="" />Cadastrar fornecedor
+      </a>
+      <a href="produto.html">
+        <img src="../icons/plus-square.svg" alt="" />Cadastrar produto
+      </a>
+      <a href="pedidos.html">
+        <img src="../icons/list.svg" alt="" style="width: 26px" /> Lista de
+        Pedidos
+      </a>
+      <a href="usuarios.html">
+        <img src="../icons/person-add.svg" alt="" style="width: 26px" />
+        Usuarios
+      </a>
+      <a href="../index.html">
+        <img src="../icons/box-arrow-left.svg" alt="" />Logout
+      </a>
+    </nav>
+
+    <main>
+      <div class="form-container">
+        <h1>
+          <img src="../icons/plus-square.svg" alt="" /> Cadastrar Novo
+          Fornecedor
+        </h1>
+
+        <form id="form-cadastro-fornecedor">
+          <fieldset>
+            <legend>Informações da Empresa</legend>
+
+            <div class="form-group">
+              <label for="razao-social">Razão Social</label>
+              <input
+                type="text"
+                id="razao-social"
+                name="razao-social"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="nome-fantasia">Nome Fantasia</label>
+              <input type="text" id="nome-fantasia" name="nome-fantasia" />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group" style="flex: 2">
+                <label for="cnpj">CNPJ</label>
+                <input
+                  type="text"
+                  id="cnpj"
+                  name="cnpj"
+                  placeholder="00.000.000/0001-00"
+                  required
+                  maxlength="18"
+                  oninput="mascaraCNPJ(this)"
+                />
+              </div>
+              <div class="form-group" style="flex: 1">
+                <label for="insc-estadual">Inscrição Estadual</label>
+                <input
+                  type="text"
+                  id="insc-estadual"
+                  name="insc-estadual"
+                  placeholder="Isento"
+                />
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Contato</legend>
+            <div class="form-group">
+              <label for="nome-contato">Nome da Pessoa de Contato</label>
+              <input type="text" id="nome-contato" name="nome-contato" />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="telefone">Telefone / Celular</label>
+                <input
+                  type="tel"
+                  id="telefone"
+                  name="telefone"
+                  placeholder="(00) 90000-0000"
+                  maxlength="15"
+                  oninput="mascaraTelefone(this)"
+                />
+              </div>
+              <div class="form-group">
+                <label for="email">E-mail</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="contato@empresa.com"
+                />
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Endereço</legend>
+            <div class="form-group">
+              <label for="cep">CEP</label>
+              <input
+                type="text"
+                id="cep"
+                name="cep"
+                placeholder="00000-000"
+                maxlength="9"
+                oninput="mascaraCEP(this)"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="logradouro">Logradouro (Rua, Av, etc.)</label>
+              <input type="text" id="logradouro" name="logradouro" />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="numero">Número</label>
+                <input type="text" id="numero" name="numero" />
+              </div>
+              <div class="form-group">
+                <label for="complemento">Complemento</label>
+                <input
+                  type="text"
+                  id="complemento"
+                  name="complemento"
+                  placeholder="Sala, Bloco, etc."
+                />
+              </div>
+            </div>
+
+            <div class="form-row-3">
+              <div class="form-group">
+                <label for="bairro">Bairro</label>
+                <input type="text" id="bairro" name="bairro" />
+              </div>
+              <div class="form-group">
+                <label for="cidade">Cidade</label>
+                <input type="text" id="cidade" name="cidade" />
+              </div>
+              <div class="form-group">
+                <label for="estado">Estado (UF)</label>
+                <select id="estado" name="estado">
+                  <option value="">Selecione...</option>
+                  <option value="AC">AC</option>
+                  <option value="AL">AL</option>
+                  <option value="AP">AP</option>
+                  <option value="AM">AM</option>
+                  <option value="BA">BA</option>
+                  <option value="CE">CE</option>
+                  <option value="DF">DF</option>
+                  <option value="ES">ES</option>
+                  <option value="GO">GO</option>
+                  <option value="MA">MA</option>
+                  <option value="MT">MT</option>
+                  <option value="MS">MS</option>
+                  <option value="MG">MG</option>
+                  <option value="PA">PA</option>
+                  <option value="PB">PB</option>
+                  <option value="PR">PR</option>
+                  <option value="PE">PE</option>
+                  <option value="PI">PI</option>
+                  <option value="RJ">RJ</option>
+                  <option value="RN">RN</option>
+                  <option value="RS">RS</option>
+                  <option value="RO">RO</option>
+                  <option value="RR">RR</option>
+                  <option value="SC">SC</option>
+                  <option value="SP">SP</option>
+                  <option value="SE">SE</option>
+                  <option value="TO">TO</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-submit">Salvar Fornecedor</button>
+            <button
+              type="button"
+              class="btn-cancel"
+              onclick="window.location.href='dashboard.html'"
+            >
+              Cancelar
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <footer>
+      <p>&copy; 2025 Qhub. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="../js/fornecedor.js"></script>
+    <script src="../js/sidebar.js"></script>
+  </body>
+</html>

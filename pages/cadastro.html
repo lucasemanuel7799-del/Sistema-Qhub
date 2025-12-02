@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles/cadastro.css" />
+    <title>Qhub</title>
+  </head>
+  <body>
+    <header>
+      <h1 class="logo">Qhub</h1>
+      <a href="../index.html"
+        ><img src="../icons/person-circle.svg" alt="" />Login</a
+      >
+    </header>
+    <main>
+      <div class="box_cadastro">
+        <h2>Crie sua conta</h2>
+        <p>Insira os dados da empresa e os seus abaixo</p>
+
+        <form action="../index.html">
+          <label for="razao_social">Razão social</label>
+          <input
+            type="text"
+            name="razao_social"
+            id="razao_social"
+            placeholder="Digite o nome da empresa:"
+            required
+          />
+
+          <div class="form-row">
+            <div class="form-group" style="flex: 2">
+              <label for="cnpj">CNPJ: </label>
+              <input
+                type="text"
+                name="cnpj"
+                id="cnpj"
+                placeholder="00.000.000/0001-00"
+                required
+                maxlength="18"
+                oninput="mascaraCNPJ(this)"
+              />
+            </div>
+            <div class="form-group" style="flex: 1">
+              <label for="estado">Estado: </label>
+              <select name="estado" id="estado"></select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nome">Primeiro Nome: </label>
+              <input
+                type="text"
+                name="nome"
+                id="nome"
+                placeholder="Ex: Joao"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="sobrenome">Ultimo Nome: </label>
+              <input
+                type="text"
+                name="sobrenome"
+                id="sobrenome"
+                placeholder="Ex: Silva"
+                required
+              />
+            </div>
+          </div>
+
+          <label for="cpf">CPF: </label>
+          <input
+            type="text"
+            name="cpf"
+            id="cpf"
+            placeholder="000.000.000-00"
+            required
+            maxlength="14"
+            oninput="mascaraCPF(this)"
+          />
+
+          <div class="generos">
+            <label for="genero_m">Masculino: </label>
+            <input type="radio" name="genero" id="genero_m" />
+
+            <label for="genero_f">Feminino: </label>
+            <input type="radio" name="genero" id="genero_f" />
+
+            <label for="genero_o">Outros: </label>
+            <input type="radio" name="genero" id="genero_o" />
+          </div>
+
+          <label for="email">E-mail</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="seu@email.com"
+            required
+          />
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="senha">Digite sua senha: </label>
+              <input
+                type="password"
+                name="senha"
+                id="senha"
+                placeholder="*******"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="confirma_senha">Confirme sua senha: </label>
+              <input
+                type="password"
+                name="confirma_senha"
+                id="confirma_senha"
+                placeholder="*******"
+                required
+              />
+            </div>
+          </div>
+
+          <button type="submit">Criar conta</button>
+        </form>
+      </div>
+    </main>
+    <footer>
+      <a href="">Sobre nos</a>
+      <p>&copy; 2025 Qhub. Todos os direitos reservados.</p>
+      <a href="">Fale conosco</a>
+    </footer>
+
+    <script src="../js/cadastro.js"></script>
+  </body>
+</html>

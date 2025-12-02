@@ -1,0 +1,219 @@
+/* =========================================
+   CONFIGURAÇÕES GERAIS
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Roboto Condensed", sans-serif;
+    background-color: #f0f2f5;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* =========================================
+   HEADER E FOOTER
+   ========================================= */
+header {
+    background-color: #fff;
+    padding: 15px 40px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #0d6efd;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* --- ESTILO DO LINK DE VOLTAR (LOGIN) --- */
+header a {
+    display: flex;             /* Alinha ícone e texto lado a lado */
+    align-items: center;       /* Centraliza verticalmente */
+    gap: 8px;                  /* Espaço entre ícone e texto */
+    text-decoration: none;     /* Tira o sublinhado */
+    color: #555;               /* Cor cinza escuro */
+    font-weight: 600;
+    font-size: 1rem;
+    transition: color 0.3s;
+}
+
+header a:hover {
+    color: #0d6efd;            /* Fica azul ao passar o mouse */
+}
+
+header a img {
+    width: 28px;               /* Tamanho do ícone ajustado */
+    transition: transform 0.2s;
+}
+
+header a:hover img {
+    transform: scale(1.1);     /* Efeito de zoom no ícone */
+}
+
+/* Footer padrão */
+footer {
+    background-color: #fff;
+    padding: 20px;
+    text-align: center;
+    border-top: 1px solid #e0e0e0;
+    margin-top: auto;
+    font-size: 0.9rem;
+    color: #777;
+}
+
+/* =========================================
+   CAIXA DE CADASTRO
+   ========================================= */
+main {
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.box_cadastro {
+    background-color: #fff;
+    width: 100%;
+    max-width: 800px;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.box_cadastro h2 {
+    color: #0d6efd;
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+.box_cadastro > p {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+/* =========================================
+   FORMULÁRIO (Estrutura de Linhas)
+   ========================================= */
+form {
+    display: flex;
+    flex-direction: column; /* Um item abaixo do outro por padrão */
+    gap: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #444;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: "Roboto Condensed", sans-serif;
+    outline: none;
+    transition: all 0.3s;
+}
+
+input:focus, select:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+}
+
+/* === NOVA CLASSE MÁGICA: FORM-ROW === */
+/* Coloca os itens internos lado a lado */
+.form-row {
+    display: flex;
+    gap: 20px; /* Espaço entre os campos */
+    width: 100%;
+}
+
+.form-group {
+    flex: 1; /* Ocupa espaço igual por padrão */
+}
+
+/* =========================================
+   GÊNEROS (CENTRALIZADO)
+   ========================================= */
+.generos {
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 6px;
+    border: 1px solid #e9ecef;
+    display: flex;
+    justify-content: center; /* Centraliza Horizontalmente */
+    align-items: center;     /* Centraliza Verticalmente */
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.generos label { margin-bottom: 0; cursor: pointer; font-weight: normal; }
+.generos input[type="radio"] { width: auto; margin-right: 5px; cursor: pointer; }
+
+/* =========================================
+   BOTÃO SALVAR
+   ========================================= */
+button[type="submit"] {
+    background-color: #0d6efd;
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s;
+}
+
+button[type="submit"]:hover {
+    background-color: #0b5ed7;
+}
+
+
+footer {
+    background-color: #fff;
+    padding: 20px;
+    text-align: center;
+    border-top: 1px solid #e0e0e0;
+    font-size: 0.9rem;
+    color: #777;
+}
+
+footer a {
+    color: #555;
+    margin: 0 10px;
+    text-decoration: none;
+    font-weight: 600;
+}
+/* =========================================
+   RESPONSIVIDADE (Celular)
+   ========================================= */
+@media (max-width: 600px) {
+    .box_cadastro { padding: 20px; }
+    
+    /* No celular, quebra a linha para ficar um embaixo do outro */
+    .form-row {
+        flex-direction: column;
+        gap: 15px;
+    }
+}

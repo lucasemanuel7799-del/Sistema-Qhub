@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles/produto.css">
+    <title>Qhub</title>
+  </head>
+  <body>
+    <header>
+      <h1 class="logo">Qhub</h1>
+      <div class="navbar_menu">
+        <button id="menu-btn">
+          <img src="../icons/list.svg" alt="menu" />
+        </button>
+      </div>
+    </header>
+
+    <nav id="sidebar" class="sidebar">
+      <a href="dashboard.html">
+        <img src="../icons/columns-gap.svg" alt="" />Dashboard
+      </a>
+      <a href="fornecedor.html">
+        <img src="../icons/plus-square.svg" alt="" />Cadastrar fornecedor
+      </a>
+      <a href="produto.html">
+        <img src="../icons/plus-square.svg" alt="" />Cadastrar produto
+      </a>
+      <a href="pedidos.html">
+        <img src="../icons/list.svg" alt="" style="width: 26px;"/> Lista de Pedidos
+      </a>
+      <a href="usuarios.html">
+        <img src="../icons/person-add.svg" alt="" style="width: 26px;" /> Usuarios
+      </a>
+      <a href="../index.html">
+        <img src="../icons/box-arrow-left.svg" alt="" />Logout
+      </a>
+    </nav>
+
+    <main>
+      <div class="form-container">
+        <h1>
+          <img src="../icons/plus-square.svg" alt="" /> Cadastrar Novo Produto
+        </h1>
+
+        <form id="form-cadastro-produto" class="form-cadastro">
+          <fieldset>
+            <legend>Informações Básicas</legend>
+
+            <div class="form-group">
+              <label for="prod-nome">Nome do Produto *</label>
+              <input
+                type="text"
+                id="prod-nome"
+                required
+                placeholder="Ex: Cadeira de Escritório"
+              />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="sku-produto">SKU / Código</label>
+                <input
+                  type="text"
+                  id="sku-produto"
+                  placeholder="COD-001"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="categoria-produto">Categoria</label>
+                <input
+                  type="text"
+                  id="prod-categoria"
+                  placeholder="Ex: Eletronicos"
+                  required
+                />
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Valores e Estoque</legend>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="prod-valor">Preço de Compra (R$) *</label>
+                <input
+                  type="number"
+                  id="prod-valor"
+                  step="0.01"
+                  min="0"
+                  required
+                  placeholder="0.00"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="prod-qtd">Quantidade em Estoque *</label>
+                <input type="number" id="prod-qtd" min="1" value="1" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="select-fornecedor">Fornecedor *</label>
+              <select id="select-fornecedor" required>
+                <option value="">Carregando lista...</option>
+              </select>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Logística de Entrega</legend>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="prod-envio">Data de Envio</label>
+                <input type="date" id="prod-envio" required />
+              </div>
+              <div class="form-group">
+                <label for="prod-entrega">Previsão de Entrega</label>
+                <input type="date" id="prod-entrega" required />
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-submit">Salvar Produto</button>
+            <button
+              type="button"
+              class="btn-cancel"
+              onclick="window.location.href='dashboard.html'"
+            >
+              Cancelar
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+    <footer>
+      <a href="">Sobre nos</a>
+      <p>&copy; 2025 Qhub. Todos os direitos reservados.</p>
+      <a href="">Fale conosco</a>
+    </footer>
+
+    <script src="../js/produto.js"></script>
+    <script src="../js/sidebar.js"></script>
+  </body>
+</html>

@@ -1,0 +1,204 @@
+/* =========================================
+   RESET E CONFIGURAÇÕES GERAIS
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /* Aplicando a Roboto Condensed em tudo */
+    font-family: "Roboto Condensed", sans-serif;
+    font-optical-sizing: auto;
+    background-color: #f0f2f5; /* Cinza suave de fundo */
+    color: #333;
+    
+    /* Faz o rodapé ficar sempre embaixo */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* =========================================
+   HEADER
+   ========================================= */
+header {
+    background-color: #fff;
+    padding: 15px 40px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.08); /* Sombra leve */
+}
+
+.logo {
+    color: #0d6efd; /* Azul moderno */
+    font-size: 35px;
+    font-weight: 700; /* Negrito da Roboto */
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   MAIN (Layout Lado a Lado)
+   ========================================= */
+main {
+    flex: 1; /* Ocupa o espaço livre entre header e footer */
+    display: flex; /* Ativa o modo flexbox */
+    align-items: center; /* Centraliza verticalmente */
+    justify-content: center; /* Centraliza horizontalmente */
+    padding: 20px;
+    gap: 60px; /* Espaço entre o texto e o login */
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto; /* Centraliza o bloco na tela */
+}
+
+/* Lado Esquerdo: Texto de Apresentação */
+.coluna_texto {
+    flex: 1; /* Ocupa metade disponível */
+    max-width: 500px;
+}
+
+.coluna_texto h2 {
+    font-size: 3.5rem; /* Título bem grande */
+    font-weight: 700;
+    color: #0d6efd;
+    margin-bottom: 15px;
+    line-height: 1.1;
+}
+
+.coluna_texto p {
+    font-size: 1.25rem;
+    font-weight: 300; /* Versão mais fina da fonte para leitura */
+    line-height: 1.5;
+    color: #555;
+}
+
+/* Lado Direito: Caixa de Login */
+.coluna_login {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.box_login {
+    background-color: #fff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12); /* Sombra destacada */
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.box_login p:first-child {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+/* =========================================
+   FORMULÁRIO
+   ========================================= */
+form {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+label {
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #444;
+    font-size: 0.95rem;
+}
+
+input {
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: "Roboto Condensed", sans-serif; /* Garante a fonte no input */
+    transition: all 0.3s ease;
+}
+
+input:focus {
+    border-color: #0d6efd;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15); /* Brilho azul ao clicar */
+}
+
+/* Botão de Entrar */
+button[type="submit"] {
+    background-color: #0d6efd;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #0b5ed7; /* Azul mais escuro no hover */
+}
+
+/* Links (Esqueci senha / Criar conta) */
+.box_login a {
+    color: #0d6efd;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.box_login a:hover {
+    text-decoration: underline;
+}
+
+.box_login > p {
+    margin-top: 20px;
+    font-size: 0.9rem;
+}
+
+/* =========================================
+   RODAPÉ
+   ========================================= */
+footer {
+    background-color: #fff;
+    padding: 20px;
+    text-align: center;
+    border-top: 1px solid #e0e0e0;
+    font-size: 0.9rem;
+    color: #777;
+}
+
+footer a {
+    color: #555;
+    margin: 0 10px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* =========================================
+   RESPONSIVIDADE (Celular e Tablets)
+   ========================================= */
+@media (max-width: 768px) {
+    main {
+        flex-direction: column; /* Coloca um embaixo do outro */
+        gap: 40px;
+        padding: 30px 20px;
+    }
+
+    .coluna_texto {
+        text-align: center; /* Centraliza o texto no celular */
+    }
+
+    .coluna_texto h2 {
+        font-size: 2.5rem;
+    }
+}

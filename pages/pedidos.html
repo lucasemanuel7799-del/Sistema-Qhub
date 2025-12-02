@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    
+    <link rel="stylesheet" href="../styles/pedidos.css">
+    
+    <title>Pedidos - Qhub</title>
+  </head>
+  <body>
+    
+    <header>
+      <h1 class="logo">Qhub</h1>
+      
+      <div class="navbar_menu">
+        <button id="menu-btn"><img src="../icons/list.svg" alt="menu"></button>
+      </div>
+    </header>
+
+    <nav id="sidebar" class="sidebar">
+      <a href="dashboard.html">
+        <img src="../icons/columns-gap.svg" alt="" />Dashboard
+      </a>
+      <a href="fornecedor.html">
+        <img src="../icons/plus-square.svg" alt="" />Cadastrar fornecedor
+      </a>
+      <a href="produto.html">
+        <img src="../icons/plus-square.svg" alt="" />Cadastrar produto
+      </a>
+      <a href="pedidos.html">
+        <img src="../icons/list.svg" alt="" style="width: 26px;"/> Lista de Pedidos
+      </a>
+      <a href="usuarios.html">
+        <img src="../icons/person-add.svg" alt="" style="width: 26px;" /> Usuarios
+      </a>
+      <a href="../index.html">
+        <img src="../icons/box-arrow-left.svg" alt="" />Logout
+      </a>
+    </nav>
+
+    <main>
+        <div class="dashboard-container">
+            
+            <div class="welcome-header">
+                <h2>Controle de Pedidos e Entregas</h2>
+                <p>Visualize todos os produtos, fornecedores e o status de entrega.</p>
+            </div>
+
+            <div class="tabela-container">
+                <table id="tabela-completa">
+                    <thead>
+                        <tr>
+                            <th>Produto</th>
+                            <th>Fornecedor</th>
+                            <th>Valor (Unit.)</th>
+                            <th>Qtd.</th>
+                            <th>Data Pedido</th>
+                            <th>Data Entrega</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lista-pedidos-corpo">
+                        <tr>
+                            <td colspan="8">Carregando dados...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+      <p>&copy; 2025 Qhub. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="../js/pedidos.js"></script>
+    
+    <script src="../js/sidebar.js"></script>
+  </body>
+</html>

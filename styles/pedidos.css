@@ -1,0 +1,172 @@
+/* =========================================
+   RESET E CONFIGURAÇÕES GERAIS
+   ========================================= */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: "Roboto Condensed", sans-serif;
+    background-color: #f0f2f5;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   HEADER
+   ========================================= */
+header {
+    background-color: #fff;
+    padding: 0 30px;
+    height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: fixed;
+    top: 0; left: 0; width: 100%;
+    z-index: 1000;
+}
+
+.logo { color: #0d6efd; font-size: 26px; font-weight: 700; letter-spacing: 1px; }
+.user-info span { font-size: 1rem; color: #555; }
+.navbar_menu button { background: none; border: none; cursor: pointer; display: block; }
+.navbar_menu img { width: 30px; }
+
+/* =========================================
+   SIDEBAR (DIREITA)
+   ========================================= */
+.sidebar {
+    background-color: #fff;
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    top: 70px;
+    right: 0; 
+    transform: translateX(100%); /* Escondido na direita */
+    border-left: 1px solid #e0e0e0;
+    padding-top: 20px;
+    transition: transform 0.3s ease;
+    z-index: 900;
+}
+
+.sidebar.toggled { transform: translateX(0); }
+
+.sidebar a {
+    display: flex; align-items: center; padding: 15px 25px;
+    color: #555; text-decoration: none; font-weight: 600;
+    font-size: 1rem; transition: all 0.2s;
+    border-right: 4px solid transparent;
+}
+.sidebar a img { width: 22px; margin-right: 15px; opacity: 0.7; }
+
+.sidebar a:hover, .sidebar a.active {
+    background-color: #f0f7ff; color: #0d6efd; border-right-color: #0d6efd;
+}
+.sidebar a:hover img, .sidebar a.active img { opacity: 1; }
+
+#btn-logout { margin-top: 20px; color: #dc3545; }
+#btn-logout:hover { background-color: #fff5f5; border-right-color: #dc3545; color: #a71d2a; }
+
+/* =========================================
+   CONTEÚDO PRINCIPAL (MAIN)
+   ========================================= */
+main {
+    margin-top: 70px;
+    margin-right: 0;
+    padding: 30px;
+    flex: 1;
+    transition: margin-right 0.3s ease;
+}
+
+main.toggled { margin-right: 250px; }
+
+.welcome-header { margin-bottom: 30px; }
+.welcome-header h2 { color: #0d6efd; margin-bottom: 5px; font-size: 1.8rem; }
+.welcome-header p { color: #666; }
+
+/* =========================================
+   ESTILO DA TABELA DE PEDIDOS
+   ========================================= */
+.tabela-container {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    overflow-x: auto; /* Permite rolagem lateral no celular */
+    padding: 20px;
+}
+
+#tabela-completa {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px; /* Garante que a tabela não esmague os dados */
+    border: none; /* Remove borda padrão feia */
+}
+
+/* Cabeçalho da Tabela */
+#tabela-completa thead tr {
+    background-color: #0d6efd; /* Cabeçalho Azul */
+    color: #ffffff;
+    text-align: left;
+    font-weight: bold;
+}
+
+#tabela-completa th, 
+#tabela-completa td {
+    padding: 15px 15px;
+    border-bottom: 1px solid #dddddd;
+}
+
+/* Corpo da Tabela */
+#tabela-completa tbody tr {
+    border-bottom: 1px solid #dddddd;
+    transition: background-color 0.2s;
+}
+
+/* Linhas pares ficam cinza claro (Efeito Zebra) */
+#tabela-completa tbody tr:nth-of-type(even) {
+    background-color: #f8f9fa;
+}
+
+/* Efeito ao passar o mouse na linha */
+#tabela-completa tbody tr:hover {
+    background-color: #e2e6ea;
+    cursor: default;
+}
+
+/* Remove a borda da última linha */
+#tabela-completa tbody tr:last-of-type {
+    border-bottom: 2px solid #0d6efd;
+}
+
+/* Status em Negrito (Já vem do JS, mas reforçamos aqui) */
+#tabela-completa td:last-child {
+    font-weight: 700;
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+footer {
+    background-color: #fff;
+    padding: 20px;
+    text-align: center;
+    border-top: 1px solid #e0e0e0;
+    margin-right: 0;
+    font-size: 0.9rem;
+    color: #777;
+    transition: margin-right 0.3s ease;
+}
+footer.toggled { margin-right: 250px; }
+
+/* =========================================
+   RESPONSIVIDADE
+   ========================================= */
+@media (max-width: 768px) {
+    .sidebar { transform: translateX(100%); box-shadow: -2px 0 10px rgba(0,0,0,0.1); }
+    .sidebar.toggled { transform: translateX(0); }
+    main.toggled, footer.toggled { margin-right: 0 !important; }
+    
+    .tabela-container { padding: 10px; }
+}

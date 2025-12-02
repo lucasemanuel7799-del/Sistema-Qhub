@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/styles.css">
+    <title>Qhub</title>
+  </head>
+  <body>
+    <header>
+      <h1 class="logo">Qhub</h1>
+    </header>
+    <main>
+      <div class="coluna_texto">
+        <h2>Qhub</h2>
+        <p>
+          QHub é uma plataforma de gestão empresarial moderna e intuitiva,<br />
+          para centralizar processos e simplificar a rotina das empresas.<br />
+          Com foco em eficiência.<br />
+        </p>
+      </div>
+      <div class="coluna_login">
+        <div class="box_login">
+          <p>Login</p>
+
+          <form id="form-login">
+            <label for="email">E-mail: </label>
+            <input
+              type="text"
+              name="email"
+              id="email"
+              placeholder="email@gmail.com"
+              required
+            />
+
+            <label for="senha">Senha: </label>
+            <input
+              type="password"
+              name="senha"
+              id="senha"
+              placeholder="Digite sua Senha:"
+              required
+            />
+
+            <a href="pages/esqueci_senha.html">Esqueci minha senha</a>
+
+            <button type="submit">Entrar</button>
+          </form>
+          <p>Não tem conta? <a href="pages/cadastro.html">Criar conta</a></p>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <a href="">Sobre nos</a>
+      <p>&copy; 2025 Qhub. Todos os direitos reservados.</p>
+      <a href="">Fale conosco</a>
+    </footer>
+
+    <script src="js/login.js"></script>
+  </body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    
+    <link rel="stylesheet" href="../styles/redefinir_senha.css">
+    
+    <title>Redefinir Senha - Qhub</title>
+  </head>
+  <body>
+    <header>
+      <h1 class="logo">Qhub</h1>
+      <a href="../index.html">
+          <img src="../icons/person-circle.svg" alt="" />Login
+      </a>
+    </header>
+
+    <main>
+      <div class="redefinir_senha">
+        <h2>Criar Nova Senha</h2>
+        <p>Preencha os campos abaixo para atualizar seu acesso.</p>
+
+        <form action="../index.html">
+            
+            <div>
+                <label for="nova_senha">Nova Senha:</label>
+                <input type="password" name="nova_senha" id="nova_senha" placeholder="Crie sua senha" required>
+            </div>
+
+            <div>
+                <label for="confirma_senha">Confirmar Senha:</label>
+                <input type="password" name="confirma_senha" id="confirma_senha" placeholder="Digite novamente sua senha" required>
+            </div>
+
+            <button type="submit">Salvar Senha</button>
+        </form>
+      </div>
+    </main>
+
+    <footer>
+      <a href="">Sobre nos</a>
+      <p>&copy; 2025 Qhub. Todos os direitos reservados.</p>
+      <a href="">Fale conosco</a>
+    </footer>
+  </body>
+</html>

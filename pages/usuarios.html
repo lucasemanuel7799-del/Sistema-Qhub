@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
+    
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <link rel="stylesheet" href="../styles/usuarios.css">
+    
+    <title>Qhub - Usuários</title>
+  </head>
+  <body>
+    
+    <header>
+      <h1 class="logo">Qhub</h1>
+      
+      <div class="navbar_menu">
+        <button id="menu-btn"><img src="../icons/list.svg" alt="menu"></button>
+      </div>
+    </header>
+
+    <nav id="sidebar" class="sidebar">
+      <a href="dashboard.html">
+        <img src="../icons/columns-gap.svg" alt="" />Dashboard
+      </a>
+      <a href="fornecedor.html">
+        <img src="../icons/plus-square.svg" alt="" />Cadastrar fornecedor
+      </a>
+      <a href="produto.html">
+        <img src="../icons/plus-square.svg" alt="" />Cadastrar produto
+      </a>
+      <a href="pedidos.html">
+        <img src="../icons/list.svg" alt="" style="width: 26px;"/> Lista de Pedidos
+      </a>
+      <a href="usuarios.html">
+        <img src="../icons/person-add.svg" alt="" style="width: 26px;" /> Usuarios
+      </a>
+      <a href="../index.html">
+        <img src="../icons/box-arrow-left.svg" alt="" />Logout
+      </a>
+    </nav>
+
+    <main>
+        <div class="top-bar">
+            <h2>Gerenciamento de Usuários</h2>
+            <button class="btn-primary" onclick="openModal()">
+                <span class="material-icons" style="font-size: 18px;">add</span> Novo Usuário
+            </button>
+        </div>
+
+        <div class="table-wrapper" style="margin-top: 20px;">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 50px;">ID</th> 
+                        <th>Nome</th>
+                        <th>E-mail</th>
+                        <th>Cargo</th>
+                        <th>Ações</th> 
+                    </tr>
+                </thead>
+                <tbody id="userTableBody">
+                    <tr>
+                        <td colspan="5" style="text-align:center; padding: 20px; color: #888;">
+                            Carregando usuários...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <div id="userModal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2 id="modalTitle">Novo Usuário</h2>
+                <span class="close-btn" onclick="closeModal()">&times;</span>
+            </div>
+            
+            <form id="userForm">
+                <input type="hidden" id="userId">
+
+                <div class="form-group">
+                    <label for="userName">Nome Completo</label>
+                    <input type="text" id="userName" placeholder="Ex: Lucas Emanuel" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="userEmail">E-mail de Acesso</label>
+                    <input type="email" id="userEmail" placeholder="Ex: lucas@qhub.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="userRole">Nível de Acesso</label>
+                    <select id="userRole" required>
+                        <option value="" disabled selected>Selecione um cargo...</option>
+                        <option value="Admin">Administrador</option>
+                        <option value="Gerente">Gerente</option>
+                        <option value="Assistente">Assistente</option>
+                    </select>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeModal()">Cancelar</button>
+                    <button type="submit" class="btn-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+      <p>&copy; 2025 Qhub. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="../js/usuarios.js"></script>
+    <script src="../js/sidebar.js"></script>
+  </body>
+</html>
